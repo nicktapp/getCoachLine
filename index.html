@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoachLine Pilot · by TapticoAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* CoachLine brand: navy, chalk, turf, amber. Overrides the tokens only. */
+      :root {
+        --x-navy: #0b1426;
+        --x-chalk: #f5f3ee;
+        --x-turf: #2fbf71;
+        --x-amber: #f2a93b;
+        --x-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --text-primary: light-dark(#0b1426, #f5f3ee);
+        --text-secondary: light-dark(#4a5568, #a9b2c1);
+        --text-tertiary: light-dark(#0b14264d, #f5f3ee4d);
+        --text-primary-on: light-dark(#f5f3ee, #0b1426);
+        --text-secondary-on: light-dark(#a9b2c1, #4a5568);
+        --fill-primary: light-dark(#0b1426, #f5f3ee);
+        --fill-primary-on: light-dark(#f5f3ee, #0b1426);
+        --fill-tertiary: light-dark(#ebe8e0, #16223a);
+        --fill-segment: light-dark(#1c2944, #e3e0d8);
+        --fill-system-green: #2fbf71;
+        --fill-system-orange: #f2a93b;
+        --stroke-primary: light-dark(#0b14262e, #f5f3ee2e);
+        --stroke-secondary: light-dark(#0b142617, #f5f3ee17);
+        --stroke-primary-on: light-dark(#f5f3ee1a, #0b14261a);
+        --hover-wash: light-dark(#0b14260d, #f5f3ee0d);
+        --hero-surface: #0b1426;
+        --hero-text: #f5f3ee;
+        --hero-text-muted: #f5f3eecc;
+        --hero-scrim-strong: rgb(11 20 38 / 0.9);
+        --hero-scrim-soft: rgb(11 20 38 / 0.55);
+        --hero-scrim-side: rgb(11 20 38 / 0.6);
+        --hero-glass: rgb(11 20 38 / 0.5);
+        --hero-glass-stroke: rgb(245 243 238 / 0.3);
+        --hark-shadow: 0 8px 40px #0b14261f;
+        --type-numeral: 700 64px/0.9 var(--x-display);
+      }
+      h1, h2, h3 { font-family: var(--x-display); text-transform: uppercase; letter-spacing: 0.01em; }
+      h1 { font-weight: 700; }
+      h2, h3 { font-weight: 600; }
+      .hero h1 { font: 700 clamp(44px, 7vw, 76px)/0.95 var(--x-display); letter-spacing: 0.005em; }
+      .head h2 { font: 600 clamp(30px, 4vw, 44px)/1 var(--x-display); }
+      .step h3, .cards h3, .aside h3 { font: 600 24px/1.05 var(--x-display); }
+
+      /* Wordmark */
+      .x-brand { position: absolute; top: clamp(20px, 3vw, 32px); left: clamp(24px, 4vw, 48px); display: flex; align-items: center; gap: 10px; min-height: var(--tap); color: var(--x-chalk); text-decoration: none; }
+      .x-brand svg { width: 34px; height: 34px; flex: none; }
+      .x-brand__word { font: 700 24px/1 var(--x-display); letter-spacing: 0.08em; }
+      .x-brand__by { display: block; margin-top: 2px; font: var(--weight-medium) var(--size-caption)/1 var(--sans); letter-spacing: 0.04em; color: var(--hero-text-muted); }
+
+      /* Hero actions */
+      .x-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .x-cta { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 10px 18px; border-radius: var(--r-s); font: var(--weight-bold) var(--size-body)/1 var(--sans); text-decoration: none; transition: filter var(--dur-quick) ease; }
+      .x-cta:hover { filter: brightness(1.08); }
+      .x-cta--go { background: var(--x-turf); color: var(--x-navy); }
+      .x-cta--line { border: 1px solid var(--hero-glass-stroke); color: var(--x-chalk); background: var(--hero-glass); }
+
+      /* Chalk divider under section heads */
+      .section .head h2::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 14px; background: var(--x-turf); border-radius: 2px; }
+      .step__num { color: var(--text-primary); }
+      .step__num::after { content: ""; display: block; width: 32px; height: 3px; margin-top: 8px; background: var(--x-turf); border-radius: 2px; }
+
+      /* Trust strip */
+      .x-trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--stroke-primary); }
+      .x-trust li { display: flex; gap: 10px; align-items: flex-start; padding: 18px 16px; font: var(--type-label); border-left: 1px solid var(--stroke-secondary); }
+      .x-trust li:first-child { border-left: 0; padding-left: 0; }
+      .x-trust li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--x-turf); }
+      @media (max-width: 760px) {
+        .x-trust { grid-template-columns: minmax(0, 1fr); }
+        .x-trust li { border-left: 0; border-top: 1px solid var(--stroke-secondary); padding-inline: 0; }
+        .x-trust li:first-child { border-top: 0; }
+      }
+
+      /* Workspace placeholder */
+      .x-placeholder { display: grid; place-items: center; gap: 14px; min-height: 260px; padding: 32px 24px; text-align: center; border: 1.5px dashed var(--stroke-primary); border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-placeholder p { color: var(--text-secondary); font-size: var(--size-prose); }
+      .x-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font: var(--type-tag); }
+      .x-legend span { display: inline-flex; align-items: center; gap: 6px; }
+      .x-legend span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-turf); }
+      .x-legend .x-review::before { background: var(--x-amber); }
+
+      /* Plans */
+      .x-price { margin: 4px 0 12px; font: 700 44px/1 var(--x-display); }
+      .x-price small { margin-left: 4px; font: var(--weight-medium) var(--size-small)/1 var(--sans); color: var(--text-secondary); }
+      .cards > .x-featured { box-shadow: inset 0 0 0 2px var(--x-turf); }
+      .x-tagline { font: 600 clamp(22px, 2.6vw, 30px)/1.1 var(--x-display); text-transform: uppercase; max-width: 34ch; }
+      .x-tagline em { font-style: normal; color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="coachline-hero.png" alt="An athletic field at dusk with a chalk sideline running diagonally" />
+          <a class="x-brand" href="#top" aria-label="CoachLine by TapticoAI">
+            <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 33 L28 9" stroke-width="5.5" />
+              <path d="M17 8.5 L29 8 L28.5 20" stroke-width="5" stroke="#2FBF71" />
+            </svg>
+            <span><span class="x-brand__word">COACHLINE</span><span class="x-brand__by">by TapticoAI</span></span>
+          </a>
+          <div class="hero__copy">
+            <p class="hero__eyebrow">PILOT · COACHLINE BY TAPTICOAI</p>
+            <h1>Keep the recruiting story moving.</h1>
+            <p class="hero__sub">Getting recruited takes steady outreach while life keeps moving. CoachLine gives your family a plan, drafts every note, and waits for your OK.</p>
+            <div class="x-ctas">
+              <a class="x-cta x-cta--go" href="#workspace">Open the family workspace</a>
+              <a class="x-cta x-cta--line" href="#pilot">See the pilot plan</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="plays" data-nav="Plays">
+          <div class="head">
+            <p class="head__eyebrow">How it works</p>
+            <h2>The four plays</h2>
+            <p class="head__sub">CoachLine drafts and remembers. Your family approves.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Research</p></div>
+              <div>
+                <h3>Find the right coaches</h3>
+                <p>Build a list the family checks before any outreach.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">First contact</p></div>
+              <div>
+                <h3>Make the introduction</h3>
+                <p>A personal email drafted from the athlete's approved facts and links.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Rhythm</p></div>
+              <div>
+                <h3>Keep the story moving</h3>
+                <p>Showcase follow-ups and season updates, queued for review.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">Decisions</p></div>
+              <div>
+                <h3>Reach decision time</h3>
+                <p>Replies and next steps tracked; a final check-in drafted when it fits.</p>
+              </div>
+            </article>
+          </div>
+          <div class="aside">
+            <h3>Plus: progress posts</h3>
+            <p class="fineprint">Suggested posts for the family to publish themselves. CoachLine never posts.</p>
+          </div>
+          <ul class="x-trust" aria-label="Trust commitments">
+            <li>Parent approves every message</li>
+            <li>Sends from your own email</li>
+            <li>No bulk blasts, no auto-posts</li>
+            <li>Athlete data deleted on request</li>
+          </ul>
+        </section>
+
+        <section class="section" id="workspace" data-nav="Workspace">
+          <div class="head">
+            <p class="head__eyebrow">Section 3</p>
+            <h2>The family workspace</h2>
+          </div>
+          <style>
+            #workspace .x-ws { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px; align-items: center; }
+            #workspace .x-ws__cap { grid-column: 3; max-width: 30ch; font: var(--type-body); color: var(--text-secondary); }
+            #workspace .x-ws__cap b { display: block; margin-bottom: 8px; font: var(--type-tag); color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em; }
+            #workspace .x-phone { grid-column: 2; grid-row: 1; width: 380px; padding: 12px; border-radius: 48px; background: #0b1426; box-shadow: var(--hark-shadow); }
+            #workspace .x-scr { position: relative; display: flex; flex-direction: column; height: 680px; overflow: hidden; border-radius: 38px; background: #f5f3ee; color: #0b1426; font: var(--type-small); }
+            #workspace .x-top { padding: 18px 16px 12px; background: #0b1426; color: #f5f3ee; }
+            #workspace .x-top p { margin: 0; }
+            #workspace .x-who { display: inline-block; padding: 5px 10px; border-radius: var(--r-pill); background: #2fbf71; color: #0b1426; font: var(--weight-medium) var(--size-caption)/1.2 var(--sans); }
+            #workspace .x-cyc { margin-top: 8px !important; font: 600 20px/1 var(--x-display); text-transform: uppercase; letter-spacing: 0.02em; }
+            #workspace .x-body { flex: 1; overflow-y: auto; padding: 14px; display: grid; align-content: start; gap: 10px; }
+            #workspace .x-body h4 { margin: 4px 0 0; font: 600 20px/1 var(--x-display); text-transform: uppercase; }
+            #workspace .x-card { padding: 14px; border-radius: var(--r-s); background: #fff; border: 1px solid #0b14261a; }
+            #workspace .x-card p { margin: 0; }
+            #workspace .x-card--amber { background: #f2a93b; border-color: #f2a93b; }
+            #workspace .x-card--amber p { font: var(--weight-bold) var(--size-body)/1.3 var(--sans); margin-bottom: 10px; }
+            #workspace .x-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            #workspace .x-stats div { padding: 12px; border-radius: var(--r-s); background: #fff; border: 1px solid #0b14261a; }
+            #workspace .x-stats strong { display: block; font: 700 32px/1 var(--x-display); }
+            #workspace .x-stats span { font: var(--type-caption); color: #4a5568; }
+            #workspace .x-btn { min-height: var(--tap); padding: 0 16px; border: 0; border-radius: var(--r-s); background: #0b1426; color: #f5f3ee; font: var(--weight-bold) var(--size-small)/1 var(--sans); cursor: pointer; }
+            #workspace .x-btn--go { background: #2fbf71; color: #0b1426; }
+            #workspace .x-btn--line { background: transparent; color: #0b1426; box-shadow: inset 0 0 0 1px #0b142640; }
+            #workspace .x-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+            #workspace .x-filt { display: flex; gap: 6px; }
+            #workspace .x-filt button { min-height: var(--tap); min-width: 56px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid #0b142640; background: transparent; color: #0b1426; font: var(--weight-medium) var(--size-small)/1 var(--sans); cursor: pointer; }
+            #workspace .x-filt button[aria-pressed="true"] { background: #0b1426; color: #f5f3ee; border-color: #0b1426; }
+            #workspace .x-sch { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+            #workspace .x-sch b { display: block; font: var(--weight-bold) var(--size-body)/1.2 var(--sans); }
+            #workspace .x-sch small { color: #4a5568; font: var(--type-caption); }
+            #workspace .x-st { flex: none; padding: 4px 9px; border-radius: var(--r-pill); font: var(--weight-medium) var(--size-caption)/1.2 var(--sans); box-shadow: inset 0 0 0 1px #0b142640; }
+            #workspace .x-st--draft { background: #f2a93b; box-shadow: none; }
+            #workspace .x-st--replied { background: #2fbf71; box-shadow: none; }
+            #workspace .x-tog { all: unset; display: flex; width: 100%; min-height: var(--tap); align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; box-sizing: border-box; }
+            #workspace .x-mail { margin-top: 10px; padding-top: 10px; border-top: 1px solid #0b14261a; }
+            #workspace .x-mail dl { margin: 0 0 10px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font: var(--type-caption); }
+            #workspace .x-mail dt { color: #4a5568; }
+            #workspace .x-mail dd { margin: 0; }
+            #workspace .x-mail p + p { margin-top: 6px; }
+            #workspace .x-mail textarea { width: 100%; min-height: 150px; box-sizing: border-box; padding: 10px; border: 1px solid #0b142640; border-radius: var(--r-s); background: #fff; color: #0b1426; font: var(--type-small); resize: vertical; }
+            #workspace .x-q { margin: 8px 0 !important; padding-left: 10px; border-left: 3px solid #2fbf71; font-style: italic; }
+            #workspace .x-next { font: var(--type-caption); color: #4a5568; }
+            #workspace .x-next b { color: #0b1426; }
+            #workspace .x-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+            #workspace .x-facts li { display: flex; align-items: center; gap: 10px; min-height: 36px; font: var(--weight-medium) var(--size-body)/1.2 var(--sans); }
+            #workspace .x-facts li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #2fbf71; color: #0b1426; font-size: 12px; font-weight: 700; }
+            #workspace .x-note { font: var(--type-caption); color: #4a5568; }
+            #workspace .x-tabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 6px 14px; background: #fff; border-top: 1px solid #0b14261a; }
+            #workspace .x-tabs button { position: relative; min-height: 52px; border: 0; background: none; color: #4a5568; font: var(--weight-medium) var(--size-caption)/1 var(--sans); cursor: pointer; }
+            #workspace .x-tabs button[aria-selected="true"] { color: #0b1426; font-weight: var(--weight-bold); }
+            #workspace .x-tabs button[aria-selected="true"]::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 2px; background: #2fbf71; }
+            #workspace .x-tabs i { position: absolute; top: 8px; right: 14%; min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 9px; background: #f2a93b; color: #0b1426; font: 700 12px/18px var(--sans); font-style: normal; }
+            #workspace .x-toast { position: absolute; left: 14px; right: 14px; bottom: 84px; padding: 12px 14px; border-radius: var(--r-s); background: #0b1426; color: #f5f3ee; font: var(--weight-medium) var(--size-small)/1.3 var(--sans); box-shadow: var(--hark-shadow); }
+            #workspace .x-toast::before { content: "✓ "; color: #2fbf71; font-weight: 700; }
+            @media (max-width: 860px) {
+              #workspace .x-ws { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+              #workspace .x-ws__cap { grid-column: 1; max-width: none; }
+              #workspace .x-phone { grid-column: 1; grid-row: 2; width: 100%; box-sizing: border-box; padding: 8px; border-radius: 36px; }
+              #workspace .x-scr { height: 640px; border-radius: 30px; }
+            }
+          </style>
+          <div class="x-ws">
+            <p class="x-ws__cap"><b>Prototype · sample data</b>Tap through a parent's week: approve a draft, check a reply, manage Stephen's facts.</p>
+            <div class="x-phone">
+              <div class="x-scr" id="x-app" aria-live="polite"></div>
+            </div>
+          </div>
+          <script>
+            (function () {
+              var S = {
+                tab: "today", filter: "All", open: null, edit: null, toast: "",
+                stats: { approved: 4, sent: 4, replies: 2, hours: 3.5 },
+                schools: [
+                  { n: "Furman", d: "D1", c: "Greenville, SC", s: "Draft ready" },
+                  { n: "Mercer", d: "D1", c: "Macon, GA", s: "Draft ready" },
+                  { n: "Oglethorpe", d: "D3", c: "Atlanta, GA", s: "Draft ready" },
+                  { n: "Wofford", d: "D1", c: "Spartanburg, SC", s: "Replied" },
+                  { n: "Emory", d: "D3", c: "Atlanta, GA", s: "Replied" },
+                  { n: "Berry", d: "D3", c: "Rome, GA", s: "Sent" },
+                  { n: "Sewanee", d: "D3", c: "Sewanee, TN", s: "Sent" }
+                ],
+                replies: [
+                  { n: "Emory", q: "Thanks for reaching out. Send us his spring schedule.", next: "Send schedule" },
+                  { n: "Wofford", q: "Added Stephen to our watch list. Keep us posted.", next: "Season update in 3 weeks" }
+                ],
+                facts: ["Class of 2028", "Central midfielder", "3.7 GPA", "Highlight film", "5'10\""],
+                body: {}
+              };
+              var TABS = [["today", "Today"], ["coaches", "Coaches"], ["drafts", "Drafts"], ["replies", "Replies"], ["profile", "Profile"]];
+              var app = document.getElementById("x-app"), timer;
+              function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+              function bodyOf(n) {
+                return S.body[n] || "Coach, I'm Dan, Stephen's dad. Stephen is a 2028 central midfielder from Atlanta.\nHe carries a 3.7 GPA and would love to learn more about " + n + " soccer.\nHis highlight film is linked here.\nHe plays the Nov 8 showcase, and we'd be glad to see you there.";
+              }
+              function drafts() { return S.schools.filter(function (x) { return x.s === "Draft ready"; }); }
+              function badge(s) { return '<span class="x-st' + (s === "Draft ready" ? " x-st--draft" : s === "Replied" ? " x-st--replied" : "") + '">' + s + "</span>"; }
+              function view() {
+                var st = S.stats, d = drafts();
+                if (S.tab === "today") return '<h4>This week</h4>' +
+                  (d.length ? '<div class="x-card x-card--amber"><p>' + d.length + " intro email" + (d.length > 1 ? "s" : "") + ' ready for your review</p><button class="x-btn" data-go="drafts">Review drafts</button></div>'
+                    : '<div class="x-card"><p><b>All caught up.</b> Every draft is sent.</p></div>') +
+                  '<div class="x-stats"><div><strong>' + st.approved + '</strong><span>Approved</span></div><div><strong>' + st.sent + '</strong><span>Sent</span></div><div><strong>' + st.replies + '</strong><span>Replies</span></div><div><strong>' + st.hours + '</strong><span>Hours saved</span></div></div>';
+                if (S.tab === "coaches") return '<h4>Coaches</h4><div class="x-filt">' + ["All", "D1", "D3"].map(function (f) { return '<button data-filter="' + f + '" aria-pressed="' + (S.filter === f) + '">' + f + "</button>"; }).join("") + "</div>" +
+                  S.schools.filter(function (x) { return S.filter === "All" || x.d === S.filter; }).map(function (x) {
+                    return '<div class="x-card x-sch"><div><b>' + x.n + "</b><small>" + x.d + " · " + x.c + "</small></div>" + badge(x.s) + "</div>";
+                  }).join("");
+                if (S.tab === "drafts") return "<h4>Drafts</h4>" + (d.length ? d.map(function (x) {
+                  var o = S.open === x.n, e = S.edit === x.n, b = bodyOf(x.n);
+                  return '<div class="x-card"><button class="x-tog" data-open="' + x.n + '" aria-expanded="' + o + '"><span class="x-sch" style="display:block"><b>' + x.n + "</b><small>" + x.d + " · " + x.c + "</small></span>" + badge(x.s) + "</button>" +
+                    (o ? '<div class="x-mail"><dl><dt>From</dt><dd>Dan (parent) · family Gmail</dd><dt>To</dt><dd>Men\'s Soccer Staff, ' + x.n + "</dd><dt>Subject</dt><dd><b>Stephen, 2028 Midfielder, Atlanta: film and spring schedule</b></dd></dl>" +
+                      (e ? '<textarea id="x-ta" aria-label="Email body">' + esc(b) + '</textarea><div class="x-row"><button class="x-btn" data-save="' + x.n + '">Save</button></div>'
+                        : b.split("\n").map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + '<div class="x-row"><button class="x-btn x-btn--go" data-send="' + x.n + '">Approve &amp; send</button><button class="x-btn x-btn--line" data-edit="' + x.n + '">Edit</button></div>') + "</div>" : "") + "</div>";
+                }).join("") : '<div class="x-card"><p>No drafts waiting. New ones arrive next cycle.</p></div>');
+                if (S.tab === "replies") return "<h4>Replies</h4>" + S.replies.map(function (r) {
+                  return '<div class="x-card"><div class="x-sch"><b>' + r.n + "</b>" + badge("Replied") + '</div><p class="x-q">"' + r.q + '"</p><p class="x-next">Next: <b>' + r.next + "</b></p></div>";
+                }).join("");
+                return '<h4>Stephen\'s facts</h4><div class="x-card"><ul class="x-facts">' + S.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div><div class="x-card x-sch"><b>Parent permission on file</b>' + badge("Replied").replace("Replied", "On file") + '</div><p class="x-note">Contact rules vary by sport, division and grade. Check current NCAA rules before outreach.</p>';
+              }
+              function render() {
+                var n = drafts().length;
+                app.innerHTML = '<div class="x-top"><p><span class="x-who">Stephen · Class of 2028 · Midfielder</span></p><p class="x-cyc">Cycle 1 · Week 2</p></div>' +
+                  '<div class="x-body">' + view() + "</div>" +
+                  (S.toast ? '<p class="x-toast" role="status">' + S.toast + "</p>" : "") +
+                  '<nav class="x-tabs" role="tablist" aria-label="Prototype tabs">' + TABS.map(function (t) {
+                    return '<button role="tab" data-go="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + (t[0] === "drafts" && n ? "<i>" + n + "</i>" : "") + "</button>";
+                  }).join("") + "</nav>";
+              }
+              app.addEventListener("click", function (ev) {
+                var b = ev.target.closest("button"); if (!b) return;
+                var a = b.dataset;
+                if (a.go) { S.tab = a.go; S.edit = null; }
+                else if (a.filter) S.filter = a.filter;
+                else if (a.open) { S.open = S.open === a.open ? null : a.open; S.edit = null; }
+                else if (a.edit) S.edit = a.edit;
+                else if (a.save) { S.body[a.save] = document.getElementById("x-ta").value; S.edit = null; }
+                else if (a.send) {
+                  S.schools.forEach(function (x) { if (x.n === a.send) x.s = "Sent"; });
+                  S.stats.approved++; S.stats.sent++; S.stats.hours += 0.5; S.open = null;
+                  S.toast = "Sent from your family address";
+                  clearTimeout(timer); timer = setTimeout(function () { S.toast = ""; render(); }, 2600);
+                }
+                render();
+                if (a.go) app.querySelector(".x-body").scrollTop = 0;
+              });
+              render();
+            })();
+          </script>
+        </section>
+
+        <section class="section" id="pilot" data-nav="Pilot">
+          <div class="head">
+            <p class="head__eyebrow">The pilot</p>
+            <h2>Stephen's first cycle</h2>
+            <p class="head__sub">Six weeks, then an honest review together.</p>
+          </div>
+          <ol class="timeline">
+            <li class="is-current">
+              <p class="timeline__when">Week 1</p>
+              <div class="timeline__what">
+                <ul>
+                  <li>Map Stephen's stage</li>
+                  <li>Confirm his sport's contact rules</li>
+                  <li>Pick 6–8 coaches</li>
+                </ul>
+              </div>
+              <p><span class="chip chip--solid">Starts first</span></p>
+            </li>
+            <li>
+              <p class="timeline__when">Week 2</p>
+              <div class="timeline__what">Approve the first introductions.</div>
+            </li>
+            <li>
+              <p class="timeline__when">Weeks 3–6</p>
+              <div class="timeline__what">Follow-ups and showcase notes.</div>
+            </li>
+            <li>
+              <p class="timeline__when">End of cycle</p>
+              <div class="timeline__what">Review together.</div>
+            </li>
+          </ol>
+          <div class="pair">
+            <div class="cards">
+              <div>
+                <h3>What we measure</h3>
+                <ul>
+                  <li>Time saved</li>
+                  <li>Messages approved</li>
+                  <li>Replies</li>
+                  <li>Follow-ups on time</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="callout" aria-label="The decision">
+              <p class="callout__head">The decision</p>
+              <p class="callout__lead"><strong>Dan decides if a full season is worth it.</strong> Nothing is sent without the family's review.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="plans" data-nav="Plans">
+          <div class="head">
+            <p class="head__eyebrow">Proposed pricing, not an offer</p>
+            <h2>Plans</h2>
+            <p class="head__sub">A season is about six months.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Pilot Family</h3>
+              <p class="x-price">$0<small>first cycle</small></p>
+              <p>For Dan and Stephen, in exchange for honest feedback.</p>
+            </div>
+            <div>
+              <h3>Athlete</h3>
+              <p class="x-price">$449<small>per season</small></p>
+              <ul>
+                <li>One athlete, about 6 months</li>
+                <li>Or $79/month</li>
+              </ul>
+            </div>
+            <div class="x-featured">
+              <h3>Family</h3>
+              <p class="x-price">$649<small>per season</small></p>
+              <ul>
+                <li>Up to 3 athletes</li>
+                <li>Shared approvals</li>
+              </ul>
+              <p><span class="dot">Most families</span></p>
+            </div>
+            <div>
+              <h3>Club</h3>
+              <p class="x-price">$129<small>from, per athlete per season</small></p>
+              <ul>
+                <li>10+ athletes</li>
+                <li>Separate family approvals</li>
+                <li>Custom quote</li>
+              </ul>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>How it compares</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">What you get</th>
+                  <th scope="col">Typical price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">FieldLevel</th>
+                  <td>Self-serve profile and coach contacts; you write every message</td>
+                  <td class="num">$278–$758 a year</td>
+                </tr>
+                <tr>
+                  <th scope="row">CaptainU</th>
+                  <td>Profile and templates; counselor on top tiers</td>
+                  <td class="num">$22.50–$199.95 a month</td>
+                </tr>
+                <tr>
+                  <th scope="row">SportsRecruits Pro <small>Reported</small></th>
+                  <td>Message coaches, see who viewed you</td>
+                  <td class="num">About $399 a year</td>
+                </tr>
+                <tr>
+                  <th scope="row">NCSA <small>Family-reported</small></th>
+                  <td>Personal recruiting coach packages</td>
+                  <td class="num">$1,500–$4,200+</td>
+                </tr>
+                <tr class="is-highlight">
+                  <th scope="row">CoachLine</th>
+                  <td>Drafts every note from approved facts, keeps the follow-up rhythm, parent approves each send</td>
+                  <td class="num">$449 a season</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="x-tagline">Tools give you a database. Agencies charge thousands. CoachLine does the writing and the remembering. <em>You keep the final say.</em></p>
+        </section>
+
+        <section class="section" id="boundaries" data-nav="Boundaries">
+          <div class="head">
+            <p class="head__eyebrow">Safeguards</p>
+            <h2>Boundaries that matter</h2>
+          </div>
+          <ul class="checklist">
+            <li>
+              <span class="checklist__item">Parent permission first</span><span class="chip chip--solid">Always</span>
+            </li>
+            <li>
+              <span class="checklist__item">Keep only needed details <small>Shared only with chosen coaches</small></span><span class="chip chip--solid">Always</span><span class="checklist__note">Removed on request</span>
+            </li>
+            <li>
+              <span class="checklist__item">Check Stephen's sport first <small>Contact timing varies by sport, division, grade and current NCAA rules</small></span><span class="chip">Week 1</span>
+            </li>
+            <li>
+              <span class="checklist__item">Steady outreach, no promises <small>Never promises replies or offers</small></span><span class="chip chip--solid">Always</span>
+            </li>
+            <li>
+              <span class="checklist__item">School inbox deliverability</span><span class="chip">Tested separately</span>
+            </li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.ncaa.org/sports/2021/2/8/about-resources-recruiting.aspx" target="_blank" rel="noopener">NCAA recruiting rules</a>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p><strong>CoachLine by TapticoAI</strong> · Pilot proposal · ref TAP092 · October 2026</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+  </body>
+</html>
